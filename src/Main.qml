@@ -369,6 +369,59 @@ ApplicationWindow {
                             }
                         }
 
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            visible: backend.batterySyncEnabled && backend.chargingBreath
+                            spacing: 6
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Label {
+                                    text: qsTr("Custom charging breath color")
+                                    color: theme.foreground
+                                    font.pixelSize: 12
+                                    Layout.fillWidth: true
+                                }
+                                Rectangle {
+                                    visible: backend.chargingUseCustomColor
+                                    Layout.preferredWidth: 14
+                                    Layout.preferredHeight: 14
+                                    radius: Math.min(4, theme.radius)
+                                    color: backend.chargingColor
+                                    border.color: win.borderColor
+                                    border.width: 1
+                                }
+                                Switch {
+                                    checked: backend.chargingUseCustomColor
+                                    onToggled: backend.setChargingUseCustomColor(checked)
+                                }
+                            }
+
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: 8
+                                Repeater {
+                                    model: win.presetColors
+                                    delegate: Rectangle {
+                                        required property string modelData
+                                        width: 24
+                                        height: 24
+                                        radius: Math.min(5, theme.radius)
+                                        color: modelData
+                                        border.width: (backend.chargingUseCustomColor && backend.chargingColor.toString().toLowerCase() === modelData) ? 2 : 1
+                                        border.color: (backend.chargingUseCustomColor && backend.chargingColor.toString().toLowerCase() === modelData)
+                                                      ? theme.accent : win.borderColor
+                                        opacity: backend.chargingUseCustomColor ? 1.0 : 0.45
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: backend.setChargingColor(modelData)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
                         RowLayout {
                             Layout.fillWidth: true
                             Label {

@@ -28,6 +28,7 @@
   "Color follows battery level": "Колір за рівнем заряду",
   "Smoothly shifts red → yellow → green based on charge": "Плавно змінюється: червоний → жовтий → зелений",
   "Breathing effect while charging": "Ефект дихання під час зарядки",
+  "Custom charging breath color": "Власний колір дихання при зарядці",
   "Pulses the mouse LED when plugged into USB": "Підсвітка пульсує, коли підключено кабель USB",
   "Brightness": "Яскравість",
   "Effect speed": "Швидкість",

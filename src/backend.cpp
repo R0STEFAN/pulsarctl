@@ -97,6 +97,13 @@ void Backend::loadConfig() {
         m_batterySyncEnabled = obj["batterySyncEnabled"].toBool(true);
     if (obj.contains("chargingBreath"))
         m_chargingBreath = obj["chargingBreath"].toBool(true);
+    if (obj.contains("chargingUseCustomColor"))
+        m_chargingUseCustomColor = obj["chargingUseCustomColor"].toBool(false);
+    if (obj.contains("chargingColor")) {
+        const QColor c(obj["chargingColor"].toString());
+        if (c.isValid())
+            m_chargingColor = c;
+    }
     if (obj.contains("lightBrightness"))
         m_lightBrightness = std::clamp(obj["lightBrightness"].toInt(6), 0, 9);
     if (obj.contains("lightSpeed"))
@@ -119,6 +126,8 @@ void Backend::saveConfig() const {
     QJsonObject obj;
     obj["batterySyncEnabled"] = m_batterySyncEnabled;
     obj["chargingBreath"] = m_chargingBreath;
+    obj["chargingUseCustomColor"] = m_chargingUseCustomColor;
+    obj["chargingColor"] = m_chargingColor.name(QColor::HexRgb);
     obj["lightBrightness"] = m_lightBrightness;
     obj["lightSpeed"] = m_lightSpeed;
     if (m_hasAppliedLight && m_lastAppliedColor.isValid()) {
@@ -269,7 +278,8 @@ void Backend::applySnapshot(const MouseSnapshot &snap) {
 void Backend::maybeSyncBatteryColor(bool force) {
     if (!m_batterySyncEnabled || !m_connected || !m_hasReading || m_level < 0)
         return;
-    const QColor targetColor = MouseHid::batteryColorForPercent(m_level);
+    const bool useCustomCharging = m_charging && m_chargingBreath && m_chargingUseCustomColor && m_chargingColor.isValid();
+    const QColor targetColor = useCustomCharging ? m_chargingColor : MouseHid::batteryColorForPercent(m_level);
     const int targetMode = (m_charging && m_chargingBreath) ? 2 : 3; // Breath when charging, else solid.
     const bool targetEnabled = true;
 
@@ -345,6 +355,27 @@ void Backend::setChargingBreath(bool enabled) {
     saveConfig();
     emit configChanged();
     if (m_batterySyncEnabled)
+        maybeSyncBatteryColor(true);
+}
+
+void Backend::setChargingUseCustomColor(bool enabled) {
+    if (m_chargingUseCustomColor == enabled)
+        return;
+    m_chargingUseCustomColor = enabled;
+    saveConfig();
+    emit configChanged();
+    if (m_batterySyncEnabled && m_charging && m_chargingBreath)
+        maybeSyncBatteryColor(true);
+}
+
+void Backend::setChargingColor(const QColor &color) {
+    if (!color.isValid())
+        return;
+    m_chargingColor = color;
+    m_chargingUseCustomColor = true;
+    saveConfig();
+    emit configChanged();
+    if (m_batterySyncEnabled && m_charging && m_chargingBreath)
         maybeSyncBatteryColor(true);
 }
 
