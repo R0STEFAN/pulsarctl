@@ -243,18 +243,12 @@ private slots:
         {
             Backend b(nullptr, false, cfg);
             QVERIFY(b.batterySyncEnabled());
-            QVERIFY(!b.chargingUseCustomColor());
             b.setBatterySyncEnabled(false);
-            b.setChargingBreath(false);
-            b.setChargingColor(QColor("#aa00ff"));
             b.setLightBrightness(4);
             b.setLightSpeed(2);
         }
         Backend reloaded(nullptr, false, cfg);
         QVERIFY(!reloaded.batterySyncEnabled());
-        QVERIFY(!reloaded.chargingBreath());
-        QVERIFY(reloaded.chargingUseCustomColor());
-        QCOMPARE(reloaded.chargingColor(), QColor("#aa00ff"));
         QCOMPARE(reloaded.lightBrightness(), 4);
         QCOMPARE(reloaded.lightSpeed(), 2);
     }

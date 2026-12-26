@@ -37,9 +37,6 @@ class Backend : public QObject {
     Q_PROPERTY(int lightBrightness READ lightBrightness NOTIFY lightChanged)
 
     Q_PROPERTY(bool batterySyncEnabled READ batterySyncEnabled NOTIFY configChanged)
-    Q_PROPERTY(bool chargingBreath READ chargingBreath NOTIFY configChanged)
-    Q_PROPERTY(bool chargingUseCustomColor READ chargingUseCustomColor NOTIFY configChanged)
-    Q_PROPERTY(QColor chargingColor READ chargingColor NOTIFY configChanged)
     Q_PROPERTY(bool backgroundServiceEnabled READ backgroundServiceEnabled NOTIFY serviceChanged)
 
 public:
@@ -72,16 +69,10 @@ public:
     int lightBrightness() const { return m_lightBrightness; }
 
     bool batterySyncEnabled() const { return m_batterySyncEnabled; }
-    bool chargingBreath() const { return m_chargingBreath; }
-    bool chargingUseCustomColor() const { return m_chargingUseCustomColor; }
-    QColor chargingColor() const { return m_chargingColor; }
     bool backgroundServiceEnabled() const { return m_backgroundServiceEnabled; }
 
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void setBatterySyncEnabled(bool enabled);
-    Q_INVOKABLE void setChargingBreath(bool enabled);
-    Q_INVOKABLE void setChargingUseCustomColor(bool enabled);
-    Q_INVOKABLE void setChargingColor(const QColor &color);
     Q_INVOKABLE void setLightMode(int mode);
     Q_INVOKABLE void setLightColor(const QColor &color);
     Q_INVOKABLE void setLightBrightness(int brightness);
@@ -155,9 +146,6 @@ private:
     int m_lastAppliedSpeed = -1;
 
     bool m_batterySyncEnabled = true;
-    bool m_chargingBreath = true;
-    bool m_chargingUseCustomColor = false;
-    QColor m_chargingColor = QColor(0, 255, 255);
     bool m_backgroundServiceEnabled = false;
 
     QTimer m_pollTimer;
