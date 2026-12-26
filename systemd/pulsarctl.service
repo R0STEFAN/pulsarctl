@@ -1,0 +1,11 @@
+[Unit]
+Description=Pulsar 3 battery RGB sync daemon
+After=default.target
+
+[Service]
+ExecStart=%h/.local/bin/pulsarctl --sync-daemon
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

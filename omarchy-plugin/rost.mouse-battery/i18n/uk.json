@@ -1,0 +1,19 @@
+{
+  "device": "Hator Pulsar 3 Wireless",
+  "status.charging": "Заряджається",
+  "status.full": "Заряджено",
+  "status.discharging": "Від акумулятора",
+  "status.sleeping": "Спить або відключено",
+  "status.unavailable": "Недоступно",
+  "status.permissionDenied": "Немає доступу до hidraw (перевірте udev)",
+  "status.notFound": "Приймач не знайдено",
+  "label.voltage": "Напруга",
+  "label.connection": "Підключення",
+  "connection.wireless": "2,4 ГГц бездротово",
+  "connection.wired": "Кабель USB",
+  "action.refresh": "Оновити",
+  "action.openApp": "Відкрити Pulsar 3",
+  "tooltip.reading": "%1: %2% (%3)",
+  "tooltip.offline": "%1: %2",
+  "tooltip.lastKnown": "%1: %2% (%3)"
+}

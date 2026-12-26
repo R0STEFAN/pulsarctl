@@ -1,0 +1,19 @@
+{
+  "device": "Hator Pulsar 3 Wireless",
+  "status.charging": "Charging",
+  "status.full": "Fully charged",
+  "status.discharging": "On battery",
+  "status.sleeping": "Sleeping or disconnected",
+  "status.unavailable": "Unavailable",
+  "status.permissionDenied": "No hidraw access (check udev rule)",
+  "status.notFound": "Receiver not found",
+  "label.voltage": "Voltage",
+  "label.connection": "Connection",
+  "connection.wireless": "2.4 GHz wireless",
+  "connection.wired": "USB cable",
+  "action.refresh": "Refresh",
+  "action.openApp": "Open Pulsar 3",
+  "tooltip.reading": "%1: %2% (%3)",
+  "tooltip.offline": "%1: %2",
+  "tooltip.lastKnown": "%1: %2% (%3)"
+}
