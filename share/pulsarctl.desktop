@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Pulsar 3
+Comment=Control Hator Pulsar 3 Wireless lighting and settings
+Comment[uk]=Керування підсвіткою та налаштуваннями Hator Pulsar 3 Wireless
+Exec=pulsarctl
+Icon=pulsarctl
+Terminal=false
+Categories=Settings;HardwareSettings;Utility;
+StartupWMClass=pulsarctl
